@@ -47,9 +47,8 @@
           </div>
         </div>
         <button id="btnCbtLogin" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold shadow-lg transition">Masuk ke Panel CBT</button>
-        <div class="pt-1 flex items-center justify-between text-[10px] text-slate-400">
+        <div class="pt-1 text-center text-[10px] text-slate-400">
           <span>Default Admin: <strong class="text-slate-600">admin / cbt2026</strong></span>
-          <button type="button" onclick="quickDemoLogin()" class="underline text-emerald-700 font-bold hover:text-emerald-900">Mode Preview Demo</button>
         </div>
       </form>
     </div>
@@ -793,7 +792,8 @@
       const btn = document.getElementById('btnCbtLogin');
       errBox.classList.add('hidden');
       if (!isGoogleScript && !getCbtApiUrl()) {
-        quickDemoLogin();
+        errBox.textContent = 'URL Web App GAS CBT belum dikonfigurasi pada DEFAULT_CBT_API_URL.';
+        errBox.classList.remove('hidden');
         return;
       }
       btn.disabled = true;
